@@ -1,0 +1,23 @@
+/* This Java program generates the Fibonacci series based on the number of terms provided by the user.
+The Fibonacci series is a sequence where each number is obtained by adding the previous two numbers.
+Example:
+0 1 1 2 3 5 8 13 21 ...*/
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int a;
+        a=sc.nextInt();
+        int p1=0;
+        int p2=1;
+        System.out.print("Fib:");
+        for(int i=1;i<a;i++){
+            int c=p1+p2;
+            p2=p1;
+            p1=c;
+           
+        }
+        System.out.print(p1);  
+    }
+}
