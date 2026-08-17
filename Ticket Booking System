@@ -1,0 +1,164 @@
+//Java basics practice project covering methods, arrays, loops, conditions, user input, and a simple ticket booking system.
+
+import java.time.LocalTime;
+import java.util.*;
+public class TicketBookingSystem{
+    static int price = 0;
+    static String nl = System.lineSeparator();
+    public static boolean isAvaiable(int row,int col,int[][] arr,int n){
+        if(arr[row][col]==0){
+            return true;
+        }
+        return false;
+    }
+    public static void bookTicket(int row , int col,int[][] arr){
+        arr[row][col]=1;
+        if(row==0||row==1||row==2||row==3){
+            System.out.println("The selected ticket price is $60  ^-^");
+            price+=60;}
+        else if(row==4||row==5||row==6||row==7){
+            System.out.println("The selected ticket price is $100  ^-^");
+            price +=100;}
+        else{
+            System.out.println("The selected ticket price is $150  ^-^");
+            price +=150;}
+    }
+    public static void printseat(int row , int col,int[][] arr){
+        System.out.println();
+        System.out.println("Available seats are shown below");
+        System.out.println("    1 2 3 4 5 6 7 8 9 10");
+        System.out.println();
+        for(int i=0;i<row;i++){
+            char letter = (char)(i+65);
+            System.out.print(letter+"   ");
+            for (int j=0;j<col;j++){
+                System.out.print(arr[i][j]+" ");
+            }
+            System.out.println();
+            if(i==3){
+                    System.out.println("----------$60-----------");
+                }
+                else if(i==7){
+                    System.out.println("----------$100----------");
+                }
+                else if(i==11){
+                    System.out.println("----------$150----------");
+                }
+            System.out.println();
+        }
+    }
+    public static void printTicket(String time,int n,int[][] bookedSeats,String movieName){
+        System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+        System.out.println("|                    NKV CINEMAS                    |");
+        System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+        System.out.println("                Movie Name   : "+movieName);
+        System.out.println("                Movie Time   : "+ time);
+        LocalTime lt = LocalTime.now();
+        System.out.println("            Booking Time     : "+lt);
+        System.out.print("                Seat Numbers :  ");
+        for(int i = 0; i < n; i++){
+            char rowLetter = (char)(bookedSeats[i][0] + 'A');
+            int seatNumber = bookedSeats[i][1] + 1;
+            System.out.print(rowLetter + "" + seatNumber);
+            if(i != n-1){
+                System.out.print(", ");
+            }
+        }
+        System.out.println(nl+"     The total no of persons :"+"  "+n);
+        System.out.println("             The total price : "+price);
+        System.out.println("      Discount if applicable :  " + (price>500 ? "Yes" : "NO"));
+        System.out.println("        The Discounted Price : "+ (price>500 ? (price-(price*0.10)) : "Not Applicable "));
+        System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+        System.out.println("|               ENJOY YOUR MOVIE !!                 |");
+        System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
+    }
+    public static void main(String args[]){
+        int row = 12,col = 10;
+        int[][] seats = new int[row][col];
+        Random ran = new Random();
+        Scanner sc = new Scanner(System.in);
+        System.out.println("_________TICKET BOOKING SYSTEM_________"+nl);
+        System.out.println("Select the Movie in this list ");
+        System.out.println("1. Spider Brand New Day "+nl+"2. The Mummy"+nl+"3. Karuppu "+nl);
+        String movieName = "";
+        int Movie;
+        String time = "";
+        boolean validMovie = false;
+        while(!validMovie){
+            Movie = sc.nextInt();
+            switch (Movie) {
+                case 1:
+                    System.out.println("the time avaliable are "+nl+"10 AM"+nl+"2 PM"+nl+"6 PM"+nl);
+                    sc.nextLine();
+                    time = sc.nextLine();               
+                    movieName="Spider Brand New Day";
+                    validMovie = true;
+                    break;
+                case 2:
+                    System.out.println("the time avaliable are "+nl+"10 AM"+nl+"2 PM"+nl+"6 PM"+nl);
+                    sc.nextLine(); 
+                    time = sc.nextLine();
+                    movieName="The Mummy";               
+                    validMovie = true;
+                    break;
+                case 3:
+                    System.out.println("the time avaliable are "+nl+"10 AM"+nl+"2 PM"+nl+"6 PM"+nl);
+                    sc.nextLine(); 
+                    time = sc.nextLine(); 
+                    movieName="Karuppu";                 
+                    validMovie = true;
+                    break;
+                default:
+                    System.out.println("Choose the correct option ");
+                    break;
+            }
+        }
+        for(int i=0;i<row;i++){
+            for (int j=0;j<col;j++){
+                seats[ran.nextInt(12)][ran.nextInt(10)]=1;
+            }
+        }
+        printseat(row, col, seats);
+        System.out.println("Enter number of Count:");
+        int n=sc.nextInt();
+        int[][] bookedSeats = new int[n][2]; 
+        int index = 0;
+        for(int i=0;i<n;i++){
+        while(true){
+            System.out.println("enter the row :");
+            char rowchar = sc.next().charAt(0);
+            rowchar =Character.toUpperCase(rowchar);
+            int userrow = rowchar - 'A' ;
+            if(!(userrow<=12 && userrow>=0)){
+                System.out.println("Invaild Row");
+                continue;
+            }
+            System.out.println("enter the seat number :");
+            int usercol = sc.nextInt();
+            if(!(usercol<=10)){
+                System.out.println("Invaild Seat Number");
+                continue;
+            }
+            usercol-=1;
+            if(isAvaiable(userrow,usercol,seats,n)){
+                System.out.println("the seat is avaliable ^-^");
+                bookTicket(userrow, usercol, seats);
+                bookedSeats[index][0] = userrow; 
+                bookedSeats[index][1] = usercol; 
+                index++;
+                break;
+            }else{
+                System.out.println("Seat is already Booked!!");
+                System.out.println("If you need to book another press 1 if not press 0");
+                int choice = sc.nextInt();
+                if(choice==1)
+                    continue;
+                else 
+                    break;
+            }
+        }
+        }
+        printTicket(time,n,bookedSeats,movieName);
+        sc.close();
+    }
+}
