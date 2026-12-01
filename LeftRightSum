@@ -1,0 +1,36 @@
+import java.util.*;
+class LeftRightSum {
+    static public int[] leftRightDifference(int[] nums) {
+        int n = nums.length;
+        int answer[] = new int[n];
+        for(int i=0;i<n;i++){
+            int leftSum=0;
+            int rightSum=0;
+            for(int j=0;j<i;j++){
+                leftSum+=nums[j];
+            }
+            for (int k=n-1;k>i;k--) {
+                rightSum += nums[k];
+            }
+            answer[i] = Math.abs(leftSum-rightSum);
+
+        }
+        
+        return answer;
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Number of elements:");
+        int n = sc.nextInt();
+        int[] nums = new int[n];
+        System.out.println("Elements:");
+        for(int i=0;i<n;i++){
+            nums[i] = sc.nextInt();
+        }
+        int[] result = leftRightDifference(nums);
+        System.out.println("Left Right Difference: ");
+        for(int i=0;i<result.length;i++){
+            System.out.print(result[i]+" ");
+        }
+    }
+}
